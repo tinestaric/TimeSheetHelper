@@ -145,8 +145,12 @@ The user may provide preferences for how the summary should be generated. If the
 
     [NonDebuggable]
     local procedure GetSecret(): Text
+    var
+        SecretProvider: Codeunit "Secret Provider";
     begin
-        exit('7c77ad4735014e38b4336e578f78e938');
+        exit(SecretProvider.GetSecret('AOAI_API_KEY'));
+        // Alternatively, use environment variables or another secure method
+        // The hardcoded key has been revoked and should not be used
     end;
 
     local procedure MaxInputTokens(): Integer
